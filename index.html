@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo Familiar</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+    }
+
+    h1 {
+      color: white;
+      margin: 20px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .cell {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .cell:nth-child(odd) {
+      background: #fff3cd;
+    }
+
+    .cell:nth-child(even) {
+      background: #d1ecf1;
+    }
+
+    .bingo {
+      background: #ff6b6b !important;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .marked::after {
+      content: "✖";
+      font-size: 60px;
+      color: rgba(0,0,0,0.6);
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Bingo Familiar 🎉</h1>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const situaciones = [
+      "La tía pregunta algo desubicado",
+      "Se pelean el tío y Sol",
+      "Mi viejo tarda mucho en el baño",
+      "Mi vieja dice algo desubicado",
+      "BINGO",
+      "Se habla de lo mal que está la economía",
+      "Los perros rompen las pelotas / se pelean",
+      "A Sol le da sueño",
+      "Disociamos en el medio"
+    ];
+
+    const grid = document.getElementById("grid");
+
+    situaciones.forEach((texto) => {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+
+      if (texto === "BINGO") {
+        cell.classList.add("bingo");
+      }
+
+      cell.innerText = texto;
+
+      cell.addEventListener("click", () => {
+        cell.classList.toggle("marked");
+      });
+
+      grid.appendChild(cell);
+    });
+  </script>
+
+</body>
+</html>
